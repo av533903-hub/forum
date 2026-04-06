@@ -1,0 +1,16 @@
+{% load static %}
+<head>
+<link rel="stylesheet" href="{% static 'smokestyle.css'  %}">
+</head>
+<body>
+<nav>
+<a href="/">Main Page</a>
+{% if not request.user.is_authenticated %}
+<a href="/login">Login/Register</a>
+{% else %}
+<a href="/user/profile">Profile</a>
+<a href="/login/logout">Logout</a>
+{% endif %}
+</nav>
+НЕВЕРНЫЙ ЛОГИН ИЛИ ПАРОЛЬ <a href="/login">Вернуться</a>
+</body>

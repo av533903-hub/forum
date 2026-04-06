@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+<link rel="stylesheet" href="{% static 'smokestyle.css'  %}">
+</head>
+<body>
+
+<h2>Комментарий:</h2>
+
+<form action="/post/{{post_id}}/commented">
+  <label for="comment_text">Текст:</label><br>
+  <input type="text" id="comment_text" name="comment_text" value=""><br>
+  <input type="submit" value="Прокомментировать">
+</form> 
+</body>
+</html>

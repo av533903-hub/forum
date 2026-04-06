@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+{% load bleach_tags %}
+{% block title %}{{ post.post_header }}{% endblock %}
+{% block content %}
+<!DOCTYPE html>
+<head>
+<link rel="stylesheet" href="{% static 'smokestyle.css'  %}">
+<style>
+      img{
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        width: 200px;
+        height: 100px;
+      }
+</style>
+</head>
+<body>
+    <div id="post.id" style="text-align: center; position: relative; margin: auto; width: 720px; border: 15px solid #333; padding: 8px 12px; background-color: grey; margin-left: auto; margin-right: auto; border-radius: 15px; -moz-border-radius: 15px;">
+        <div style="text-align: left; background-color: blue; position: relative; top: 0; left: 0; width: 720x">
+        <h1 style="margin: 0px; text-align: center; display: inline-flex"><img src="{{authorpfp}}" style="float: left; max-width:100%; height:auto"><a href='/user/{{post.author.id}}'>{{post.author.username}}</a></h1></div>
+        
+        <div style="text-align: center; position: relative; overflow-wrap: break-word;">
+        <h1 style="margin: 0px; background-color: green">{{ post.post_header }}</h1>
+        <p>{{post.post_text|bleach}}</p>
+        </div>
+        <div style="position: relative; background-color: black"><i>{{post.pub_date}}</i></div>
+    </div>
+    </br>
+    <div style="text-align: center;"><a style="font-size: 36px">Комментарии:</a><div></br>
+    {% for comm in comments %}
+    <div style="margin: auto; width: 720px; border: 15px solid #333; padding: 8px 12px; background-color: grey; margin-left: auto; margin-right: auto; border-radius: 15px; -moz-border-radius: 15px;"><div style="text-align: left; background-color: blue; position: relative; top: 0; left: 0; width: 720x"><h2 style="display: inline-flex"><img src="{{comm.1}}" style="float: left; max-width:100%; height:auto"><a style="display: inline-flex" href='/user/{{comm.author.id}}'>{{ comm.0.author.username }}</a></h2></div><a> {{ comm.0.comment_text|bleach }}</a><div style="position: relative; background-color: black"><i>{{comm.0.pub_date}}</i></div></div></br>
+    {% endfor %}
+    </br>
+    <div class="form-group">
+        <form action="/post/{{post.id}}/commented">
+          {% csrf_token %}
+          {{form.as_p}}
+          {{form.media}}
+          <input type="submit" value=Комментировать>
+        </form>
+    </div>
+</body>
+{% endblock %}
