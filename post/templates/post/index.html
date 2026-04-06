@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Main Page{% endblock %}
+
+{% block content %}
+    <div style="text-align: center">
+        <a href="{% url 'post:create' %}" class="button">Создать тред</a>
+    </div>
+    
+    {% if latest_post_list %}
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            {% for post in latest_post_list %}
+                <div style="width: fit-content; border:10px solid blue; padding: 10px; background-color: black; margin: 10px;">
+                    <a href="{% url 'post:detail' post.id %}">
+                        {{ post.author.username }} создал тред {{ post.post_header }} {{ post.pub_date }}
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No threads are available.</p>
+    {% endif %}
+    
+    <div style="text-align: center">
+        <div style="width: fit-content; text-align: center; margin: auto">
+            <p style="background-color: black">Fastest python website:</p>
+        </div>
+        <img src="{% static 'post/turtle.jpeg' %}" style="width: fit-content; padding: 0px; border: 2px solid #000; border-radius: 15px; -moz-border-radius: 15px;">
+    </div>
+{% endblock %}

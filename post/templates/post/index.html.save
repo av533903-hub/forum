@@ -1,0 +1,18 @@
+
+{% load static %}
+<head>
+<link rel="stylesheet" href="{% static 'smokestyle.css'  %}">
+</head>
+<body>
+<div style="text-align : center"><a href="{% url 'post:create' %}" class="button">Создать пост</a></div>
+{% if latest_post_list %}
+    <ul>
+    {% for post in latest_post_list %}
+        <div style="width: fit-content; border:10px solid blue; padding: 10px; background-color: black; margin: 10px;"><a href="{% url 'post:detail' post.id %}">{{ post.author.username }} запостил {{ post.post_header }} {{ post.pub_date }}</a></div>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No posts are available.</p>
+{% endif %}
+<img src="{% static 'post/turtle.jpeg' %}" style="width: fit-content; padding: 0px; border: 2px solid #000; border-radius: 15px; -moz-border-radius: 15px;">
+</body>

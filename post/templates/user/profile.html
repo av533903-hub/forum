@@ -1,0 +1,32 @@
+{% load static %}
+{% load bleach_tags %}
+<head>
+<link rel="stylesheet" href="{% static 'smokestyle.css'  %}">
+</head>
+<nav>
+<a href="/">Main Page</a>
+{% if not request.user.is_authenticated %}
+<a href="/login">Login/Register</a>
+{% else %}
+<a href="/user/profile">Profile</a>
+<a href="/login/logout">Logout</a>
+{% endif %}
+</nav>
+<img src={{curpfp}}></img>
+</br>
+<a>Пользователь {{username}}</a>
+</br>
+{% if curbio %}
+<a>О себе:</a>
+<div style="color: white">{{curbio|bleach}}</div>
+</br>
+{% endif %}
+<div class="form-group">
+<form enctype="multipart/form-data" action="" method="post">
+  {% csrf_token %}
+  {{form.as_p}}
+  {{form.media}}
+  <input type="submit" value=ПРИНЯТЬ>
+</form>
+</div>
+

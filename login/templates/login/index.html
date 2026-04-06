@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+<link rel="stylesheet" href="{% static '/smokestyle.css'  %}">
+</head>
+<body>
+<nav>
+<a href="/">Main Page</a>
+{% if not request.user.is_authenticated %}
+<a href="/login">Login/Register</a>
+{% else %}
+<a href="/user/profile">Profile</a>
+<a href="/login/logout">Logout</a>
+{% endif %}
+</nav>
+<h2>Авторизация</h2>
+
+<form action="/login/logging_in">
+  {% csrf_token %}
+  {{form.as_p}}
+  <input type="submit" value="АВТОРИЗОВАТЬСЯ">
+</form> 
+<a>Ещё не зарегистрированы? <button onclick="location.href='register'">ЗАРЕГИСТРИРОВАТЬСЯ</button></a>
+</body>
+</html>
+

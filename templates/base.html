@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'smokestyle.css' %}">
+    <title>Имиджборд {% block title %}{% endblock %}</title>
+    <style>
+        /* Sidebar styles */
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: #1a1a1a;
+            border-right: 2px solid #333;
+            padding: 20px;
+            overflow-y: auto;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+        }
+        
+        .sidebar h3 {
+            color: #ff4444;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .sidebar-posts {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-post {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #2a2a2a;
+            border-left: 3px solid #007bff;
+            word-wrap: break-word;
+        }
+        
+        .sidebar-post a {
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .sidebar-post a:hover {
+            color: #007bff;
+        }
+        
+        .sidebar-post .post-header {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-post .post-meta {
+            font-size: 0.8em;
+            color: #888;
+        }
+        
+        .sidebar-post .post-author {
+            color: #4caf50;
+        }
+        
+        .main-content {
+            margin-left: 290px;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+                border-right: none;
+                border-bottom: 2px solid #333;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #444;">
+                <nav style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="/">Main Page</a>
+                    {% if not request.user.is_authenticated %}
+                        <a href="/login">Login/Register</a>
+                    {% else %}
+                        <a href="/user/profile">Profile</a>
+                        <a href="/login/logout">Logout</a>
+                    {% endif %}
+                </nav>
+            </div>
+            <h3>Latest Threads</h3>
+            {% if sidebar_latest_posts %}
+                <div class="sidebar-posts">
+                    {% for post in sidebar_latest_posts %}
+                        <div class="sidebar-post">
+                            <div class="post-header">
+                                <a href="{% url 'post:detail' post.id %}">{{ post.post_header|truncatechars:30 }}</a>
+                            </div>
+                            <div class="post-meta">
+                                <span class="post-author">{{ post.author.username }}</span>
+                                <span>{{ post.pub_date|date:"Y-m-d H:i" }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No threads available.</p>
+            {% endif %}
+        </div>
+        
+        <!-- Main content -->
+        <div class="main-content">
+            {% block content %}
+            <!-- Page specific content goes here -->
+            {% endblock %}
+        </div>
+    </div>
+</body>
+</html>
